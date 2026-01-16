@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="viewcontrollers.LoginViewController"
+            prefHeight="600.0" prefWidth="800.0"
+            style="-fx-background-color: #ecf0f1;">
+
+    <!-- Zone centrale -->
+    <center>
+        <VBox alignment="CENTER" spacing="30.0">
+            <padding>
+                <Insets top="50.0" right="100.0" bottom="50.0" left="100.0"/>
+            </padding>
+
+            <!-- Titre principal -->
+            <VBox alignment="CENTER" spacing="10.0">
+                <Label text="BioPrésence IHEC" 
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Authentification Professeur" 
+                       style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+
+            <!-- Panneau de connexion -->
+            <VBox alignment="CENTER" spacing="20.0" 
+                  style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 5);"
+                  maxWidth="450.0">
+                <padding>
+                    <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+                </padding>
+
+                <!-- Champ Login -->
+                <VBox spacing="8.0">
+                    <Label text="Login" 
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    <TextField fx:id="txtLogin" 
+                               promptText="Entrez votre login"
+                               style="-fx-font-size: 14px; -fx-pref-height: 45px; -fx-background-radius: 8;"/>
+                </VBox>
+
+                <!-- Zone Empreinte -->
+                <VBox spacing="8.0">
+                    <Label text="Empreinte digitale" 
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    
+                    <Label fx:id="lblEmpreinte" 
+                           text="Aucune empreinte scannée"
+                           wrapText="true"
+                           style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 8; -fx-text-fill: #7f8c8d; -fx-font-size: 13px;"
+                           prefHeight="60.0"
+                           maxWidth="Infinity"/>
+                    
+                    <Button fx:id="btnScan" 
+                            text="👆 Scanner l'empreinte"
+                            onAction="#handleScanFingerprint"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-height: 45px; -fx-background-radius: 8; -fx-cursor: hand;"
+                            maxWidth="Infinity"/>
+                </VBox>
+
+                <!-- Bouton Connexion -->
+                <Button fx:id="btnLogin" 
+                        text="🔐 Se connecter"
+                        onAction="#handleLogin"
+                        disable="true"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-pref-height: 50px; -fx-background-radius: 8; -fx-cursor: hand;"
+                        maxWidth="Infinity"/>
+
+                <!-- Message d'erreur/succès -->
+                <Label fx:id="lblMessage" 
+                       text=""
+                       wrapText="true"
+                       style="-fx-font-size: 13px;"
+                       maxWidth="Infinity"
+                       alignment="CENTER"/>
+            </VBox>
+
+            <!-- Aide -->
+            <Label text="💡 Logins de test: ahmed.moussa, fatma.benali, mohamed.trabelsi" 
+                   style="-fx-background-color: #d5dbdb; -fx-padding: 12; -fx-background-radius: 8; -fx-text-fill: #5d6d7e; -fx-font-size: 12px;"
+                   maxWidth="500.0"
+                   wrapText="true"
+                   alignment="CENTER"/>
+        </VBox>
+    </center>
+</BorderPane>

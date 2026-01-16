@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="viewcontrollers.VueSeanceEnCoursController"
+            prefWidth="1000.0" prefHeight="700.0"
+            style="-fx-background-color: #ecf0f1;">
+
+    <top>
+        <HBox spacing="18" alignment="CENTER_LEFT"
+              style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <VBox spacing="4">
+                <Label fx:id="lblMatiere" text="Matière"
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblGroupe" text="Groupe"
+                       style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="lblTimer" text="Temps restant : 01:30:00"
+                   style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="18" style="-fx-padding: 25;">
+            <HBox spacing="18">
+                <!-- STATISTIQUES -->
+                <VBox spacing="10" prefWidth="360"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 10;">
+                    <Label text="📊 STATISTIQUES"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <Label fx:id="lblTotalInscrits" text="Total inscrits : 0"/>
+                    <Label fx:id="lblPresents" text="Présents : 0 (0%)"/>
+                    <Label fx:id="lblAbsents" text="Absents : 0 (0%)"/>
+                    <Label fx:id="lblEntrees" text="Entrées scannées : 0"/>
+                    <Label fx:id="lblSorties" text="Sorties scannées : 0"/>
+                </VBox>
+
+                <!-- SCANNER SIMULATION -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 10;">
+                    <Label text="🖐 Simulation scanner"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <ProgressIndicator fx:id="scanAnimation" progress="-1.0" visible="true"/>
+
+                    <Label fx:id="lblScanMessage" text="En attente de scan..."
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+
+                    <Separator/>
+
+                    <HBox spacing="10">
+                        <TextField fx:id="txtFingerprintId" promptText="FingerprintId (test)"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="Simuler scan" onAction="#handleSimulerScan"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <Label text="Astuce : tape un fingerprintId puis clique Simuler scan."
+                           style="-fx-text-fill: #95a5a6;"/>
+                </VBox>
+            </HBox>
+
+            <!-- BOUTONS ACTION -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="btnPause" text="⏸ Pause" onAction="#handlePause"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-cursor: hand;"/>
+                <Button fx:id="btnVerifier" text="✅ Vérifier les présences" onAction="#handleVerifierPresences"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"/>
+                <Button fx:id="btnArreter" text="⛔ Arrêter le cours" onAction="#handleArreterCours"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
